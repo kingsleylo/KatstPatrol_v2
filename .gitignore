@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+work/
+outputs/
+weights/*.pt
+data/*
+!data/DEMO/
+wheels/
+.idea/

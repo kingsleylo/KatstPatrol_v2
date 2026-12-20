@@ -1,0 +1,3 @@
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<Placemark><name>示例边界</name><Polygon><outerBoundaryIs><LinearRing><coordinates>110,30 110.001,30.0001 110.0014,30.0009 110.0007,30.0012 109.9999,30.0008 110,30</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>示例航迹</name><LineString><coordinates>110.0002,30.0002 110.0001,30.00075 110.0004,30.00085 110.0005,30.00025 110.0008,30.00035 110.0008,30.00087 110.0011,30.00083 110.001,30.0004</coordinates></LineString></Placemark></Document></kml>

@@ -1,0 +1,19 @@
+# 天坑净眸 KarstPatrol 运行依赖
+# 适用于 Python 3.11 及以上（64 位），已在 Python 3.13 x64 验证
+# 本地 YOLO 检测为可选功能，需要另外安装 ultralytics（会连带 torch，体积很大），默认不装
+
+fastapi==0.115.12
+uvicorn==0.34.3
+websockets==15.0.1
+pydantic==2.11.7
+python-dotenv==1.1.1
+python-multipart==0.0.20
+httpx==0.28.1
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+pillow==11.3.0
+laspy==2.6.1
+trimesh==4.9.0
+openpyxl==3.1.5
+reportlab==4.4.3
+defusedxml==0.7.1

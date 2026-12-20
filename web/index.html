@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>天坑净眸 · 固废巡护管理系统</title>
+    <link rel="icon" href="/static/logo.svg" />
+    <link rel="stylesheet" href="/static/style.css?v=31" />
+    <link rel="stylesheet" href="/static/orders.css?v=33" />
+    <script type="importmap">
+      { "imports": { "three": "/static/three/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <div class="brand">
+          <img src="/static/logo.svg" alt="" />
+          <div>天坑净眸<small>固废巡护管理系统</small></div>
+        </div>
+        <nav id="nav" aria-label="系统功能"></nav>
+        <a class="back-collab" href="/" title="返回管理员与飞手协同工单工作台">← 返回协同工单</a>
+        <button class="who" id="actor" title="设置操作人"></button>
+      </div>
+    </header>
+    <main>
+      <section id="tools"></section>
+      <section id="content"><div class="empty">正在读取本地档案…</div></section>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/static/app.js?v=34"></script>
+  </body>
+</html>

@@ -1,0 +1,586 @@
+/* 工单台账与办理窗口 */
+.ledger .ch {
+  padding: 13px 16px;
+  flex-wrap: wrap;
+}
+.ledger .ch input {
+  width: 230px;
+}
+.ledger .ch h3 {
+  font-size: 16px;
+}
+#orderTabs,
+.stageTabs,
+.actionTabs,
+.steps,
+.steps li,
+.orderDialog .saved,
+.orderDialog .df label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#orderTabs {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 0 14px;
+}
+.stageTabs {
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 8px;
+}
+.stageTabs button,
+.actionTabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 12px 10px;
+  font-weight: 500;
+  border-radius: 0;
+  color: #475971;
+}
+.stageTabs button b {
+  font-size: 12px;
+  border-radius: 3px;
+  padding: 1px 5px;
+  background: #eff3f8;
+  color: #5a6a7f;
+}
+.stageTabs button[aria-pressed="true"],
+.actionTabs button[aria-pressed="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.stageTabs button[aria-pressed="true"] b {
+  color: var(--accent);
+  background: var(--pale);
+}
+#lateOnly {
+  padding: 4px 8px;
+  min-height: 27px;
+  color: #ad3e19;
+  border-color: #f0cbbd;
+  background: white;
+  font-size: 12px;
+}
+#lateOnly[aria-pressed="true"],
+.tag.red {
+  background: #feece6;
+  color: #ab3e13;
+}
+.tag.blue {
+  background: #e7f1fc;
+  color: #1c60a4;
+}
+.ledgerFoot {
+  color: var(--muted);
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+#orders td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+#orders th {
+  height: 40px;
+}
+#orders .overdue {
+  color: #bb451e;
+}
+#orders td:last-child,
+#orders th:last-child {
+  position: sticky;
+  right: 0;
+  background: #fff;
+  box-shadow: -1px 0 0 #dce2e9;
+}
+#orders th:last-child {
+  background: #f4f7fa;
+}
+.orderEvents {
+  padding: 0 16px;
+}
+.orderEvents .log,
+.audit .log {
+  gap: 14px;
+  font-size: 13px;
+}
+.log b {
+  font-weight: 500;
+}
+.log small {
+  font-variant-numeric: tabular-nums;
+}
+.log span {
+  overflow-wrap: anywhere;
+}
+dialog.orderDialog {
+  width: min(890px, 96%);
+  max-height: 94vh;
+  scrollbar-width: thin;
+}
+.orderDialog .dh {
+  padding: 14px 20px;
+}
+.orderDialog .dc {
+  padding: 14px 20px;
+}
+.orderDialog .df {
+  padding: 11px 20px;
+}
+.orderDialog .df label {
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+  max-width: 55%;
+}
+.orderDialog .df label input {
+  margin: 0;
+  width: 135px;
+  min-width: 0;
+}
+.orderDialog .df {
+  justify-content: flex-end;
+}
+.orderDialog .df label {
+  margin-right: auto;
+}
+.summaryLine {
+  font-size: 13px;
+  color: #475e78;
+  flex-wrap: wrap;
+}
+.steps {
+  list-style: none;
+  background: #f2f6fb;
+  gap: 0;
+  padding: 10px 22px;
+  margin: 12px 0;
+}
+.steps li {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #62738a;
+}
+.steps li:not(:last-child) {
+  flex: 1;
+}
+.steps li:not(:last-child):after {
+  content: "";
+  height: 1px;
+  background: #c9d4e1;
+  flex: 1;
+  margin-right: 10px;
+}
+.steps li b {
+  font:
+    500 12px/20px "Segoe UI",
+    sans-serif;
+  text-align: center;
+  border-radius: 50%;
+  width: 20px;
+  box-shadow: inset 0 0 0 1px #c3d0df;
+  color: #50637a;
+}
+.steps .here {
+  color: var(--accent);
+  font-weight: 650;
+}
+.steps .here b {
+  background: var(--accent);
+  color: white;
+  box-shadow: none;
+}
+.steps .complete b {
+  background: #d9e9fa;
+  color: #145794;
+  box-shadow: none;
+}
+.orderDialog .saved {
+  margin: 0 0 10px;
+  background: #eaf7f0;
+  color: #1c6b4b;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.orderDialog .lastResult {
+  margin: 8px 0;
+  font-size: 13px;
+  background: #f8fafc;
+  padding: 7px 10px;
+}
+.caseBody {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+}
+.caseBody h4 {
+  margin: 3px 0 9px;
+}
+.proofView {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(148px, 22vh, 246px);
+  background: #1e2b39;
+  overflow: hidden;
+}
+.proofView img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.proof .thumbs {
+  margin: 6px 0;
+}
+.proof .thumbs button {
+  width: 48px;
+}
+.proof .thumbs img {
+  height: 31px;
+}
+.proof small {
+  overflow-wrap: anywhere;
+}
+#afterImage {
+  width: 100%;
+  margin-bottom: 6px;
+}
+#after .help {
+  padding: 10px 12px;
+  background: #f4f6f9;
+}
+#uploadPanel {
+  font-size: 13px;
+  margin: 6px 0 0;
+  padding: 4px 0;
+  border: 0;
+}
+#uploadPanel summary {
+  color: var(--accent);
+}
+#evidenceFile {
+  width: 100%;
+}
+.actionTabs {
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+.actionTabs button {
+  padding: 8px 9px;
+}
+.caseForm {
+  min-width: 0;
+  font-size: 13px;
+}
+.caseForm label {
+  margin: 8px 0;
+}
+.reviewForm {
+  grid-column: 1/-1;
+}
+.orderDialog .audit {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+}
+.audit summary {
+  font-size: 13px;
+  color: #465a70;
+}
+.quickDays button {
+  min-height: 25px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+#engine {
+  font-size: 13px;
+  background: #eff4fa;
+  color: #3b526c;
+  overflow-wrap: anywhere;
+  padding: 8px 10px;
+}
+@media (max-width: 720px) {
+  .caseBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .orderDialog .dh,
+  .orderDialog .dc,
+  .orderDialog .df {
+    padding: 10px 12px;
+  }
+  .orderDialog .dh h2 {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .orderDialog .df label {
+    max-width: 43%;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .orderDialog .df button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .orderDialog .steps {
+    padding: 8px;
+    gap: 1px;
+  }
+  .steps li {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .steps li:not(:last-child):after {
+    margin-right: 4px;
+  }
+  .proofView {
+    height: 154px;
+  }
+  #orderTabs {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .stageTabs {
+    gap: 0;
+  }
+  .stageTabs button {
+    padding: 10px 8px;
+  }
+  .ledger .ch {
+    padding: 10px 12px;
+  }
+  .ledger .ch .row {
+    width: 100%;
+  }
+  .ledger .ch input {
+    min-width: 120px;
+    flex: 1;
+  }
+  .orderEvents .log,
+  .audit .log {
+    gap: 6px 12px;
+  }
+  #orders td,
+  #orders th {
+    padding: 7px 10px;
+  }
+}
+
+.orderDialog #msg {
+  scroll-margin-block: 65px;
+}
+.orderDialog .dh h2 {
+  overflow-wrap: anywhere;
+}
+#selectBefore {
+  width: 100%;
+  margin-bottom: 6px;
+}
+.inspecting #gotoIssue {
+  display: inline-flex;
+  margin-left: 10px;
+  font-size: 12px;
+}
+.inspecting .caseBody {
+  row-gap: 5px;
+}
+.inspecting .actionTabs button {
+  padding: 6px 10px;
+}
+.inspecting .proofView {
+  height: clamp(145px, 21vh, 245px);
+}
+@media (min-width: 721px) {
+  .inspecting .dh {
+    padding-block: 10px;
+  }
+  .inspecting .dc {
+    padding-block: 9px;
+  }
+  .inspecting .saved {
+    margin-bottom: 6px;
+    padding-block: 4px;
+  }
+  .inspecting .steps {
+    margin: 7px 0;
+    padding-block: 7px;
+  }
+  .inspecting .lastResult {
+    margin: 5px 0;
+    padding-block: 4px;
+  }
+  .inspecting .caseBody h4 {
+    margin-bottom: 4px;
+  }
+  .inspecting .notes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .inspecting .notes span {
+    flex: none;
+  }
+  .inspecting .notes textarea {
+    margin: 0;
+  }
+  .inspecting .audit {
+    margin-top: 2px;
+    padding-top: 6px;
+  }
+  .inspecting .df {
+    padding-block: 8px;
+  }
+}
+.ledger .ledgerFoot {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.inspecting .volumeDetails {
+  padding: 4px 0;
+  margin: 6px 0;
+}
+@media (max-width: 780px) {
+  .ledgerFoot > span:last-child {
+    display: none;
+  }
+  #orders td,
+  #orders th {
+    padding: 7px 8px;
+  }
+}
+@media (max-width: 560px) {
+  #orders td:last-child,
+  #orders th:last-child {
+    position: static;
+  }
+}
+
+/* 处置工单：派单飞手 */
+#orders td.orderActions {
+  white-space: nowrap;
+}
+#orders td.orderActions .textBtn + .textBtn {
+  margin-left: 8px;
+}
+#orders td.orderActions .pilotBtn {
+  color: #0a6788;
+  padding-left: 0;
+}
+.pilotState {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #4f6b7e;
+  white-space: nowrap;
+}
+.pilotState.muted {
+  color: #8a99a8;
+}
+.pilotPanel {
+  grid-column: 1 / -1;
+  padding: 11px 14px 12px;
+  border: 1px solid #cfe2ec;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f6fbfe, #edf7fb);
+}
+.pilotPanelHd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.pilotPanelHd h4 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pilotPanelHd h4 small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #577286;
+}
+.pilotBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #dff2fb;
+  color: #0b5f80;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pilotBadge.off {
+  background: #eef3f7;
+  color: #6c7e8f;
+  font-weight: 500;
+}
+.pilotForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.15fr) auto;
+  gap: 9px 10px;
+  align-items: end;
+  margin-top: 10px;
+}
+.pilotForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: 12px;
+  color: #40596d;
+}
+.pilotForm select,
+.pilotForm input {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  min-height: 34px;
+}
+.pilotForm .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+.pilotHint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #486276;
+}
+.pilotHint .ic {
+  flex: none;
+  margin-top: 2px;
+}
+@media (max-width: 860px) {
+  .pilotForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pilotForm .primary {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .pilotForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
